@@ -7,6 +7,7 @@
     <title>My MTG Collection</title>
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/pagination.css" />
+    <link rel="stylesheet" href="/lists.css" />
     <script src="/app.js" defer></script>
   </head>
   <body>
@@ -29,6 +30,20 @@
           <div class="summary-rule"></div>
           <div><strong id="copy-count">—</strong><span>total cards</span></div>
         </div>
+      </section>
+
+      <section class="list-toolbar" aria-label="Collection lists">
+        <div class="active-list-control">
+          <div class="eyebrow">YOUR LISTS</div>
+          <label for="list-select">Viewing</label>
+          <select id="list-select" aria-label="Choose a collection list"></select>
+          <p id="list-help">New cards and imports go into the selected list.</p>
+        </div>
+        <form id="create-list-form" class="create-list-form" novalidate>
+          <label for="new-list-name">Create a list</label>
+          <div class="create-list-row"><input id="new-list-name" name="name" placeholder="e.g. Trade binder" maxlength="60" required /><button class="button primary" type="submit">Create list</button></div>
+          <div class="notice" id="list-notice" role="status" aria-live="polite"></div>
+        </form>
       </section>
 
       <section class="entry-grid" aria-label="Card entry workflows">
@@ -70,8 +85,8 @@
       </section>
 
       <section class="collection-section">
-        <div class="collection-heading"><div><div class="eyebrow">YOUR INVENTORY</div><h2>The collection</h2></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search cards or sets" aria-label="Search collection" /></label></div>
-        <div class="table-wrap"><table><thead><tr><th>CARD</th><th>SET</th><th>NO.</th><th>FINISH</th><th>CONDITION</th><th>QTY</th></tr></thead><tbody id="cards-body"><tr><td class="empty" colspan="6">Loading your collection…</td></tr></tbody></table></div>
+        <div class="collection-heading"><div><div class="eyebrow">YOUR INVENTORY</div><h2 id="current-list-name">Collection</h2></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search cards or sets" aria-label="Search selected list" /></label></div>
+        <div class="table-wrap"><table><thead><tr><th>CARD</th><th>SET</th><th>NO.</th><th>FINISH</th><th>CONDITION</th><th>QTY</th><th>MOVE</th></tr></thead><tbody id="cards-body"><tr><td class="empty" colspan="7">Loading your collection…</td></tr></tbody></table></div>
         <div class="table-foot"><span id="table-count">—</span><span>Stored on this device</span></div>
         <button class="button secondary load-more" id="load-more" type="button" hidden>Load more cards</button>
       </section>

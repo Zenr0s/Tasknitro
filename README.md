@@ -1,6 +1,6 @@
 # MTG Collection
 
-A private, local-first catalog for a Magic: The Gathering collection. It includes a SQLite database, single-card entry, validated CSV import, duplicate consolidation, and collection search.
+A private, local-first catalog for a Magic: The Gathering collection. It includes a SQLite database, single-card entry, validated CSV import, duplicate consolidation, named lists, and collection search.
 
 ## Run locally
 
@@ -32,6 +32,10 @@ name,setCode,setName,collectorNumber,finish,condition,quantity,scryfallId
 ```
 
 Search matches card name, set name, set code, and collector number. The collection view loads up to 500 rows at a time and offers a **Load more cards** button for larger collections; the API uses `?page=1` for the next page.
+
+## Lists
+
+The app creates a default **Collection** list. Use **Create a list** to add lists such as a trade binder or a deck; list names are unique within a collection, ignoring case. Select a list to view it and add or import cards into it. Existing cards are assigned to **Collection** by an additive startup migration. Use the **Move** control on a card row to move all copies in that list to another list. If the destination already contains the same Scryfall ID, finish, and condition, quantities are combined. The same printing can appear in multiple lists with separate quantities.
 
 ## Data isolation
 
