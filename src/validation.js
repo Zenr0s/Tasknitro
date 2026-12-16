@@ -11,6 +11,8 @@ const cardSchema = z.object({
   scryfallId: z.string().trim().uuid('Scryfall ID must be a UUID')
 });
 
+const listNameSchema = z.string().trim().min(1, 'List name is required').max(60, 'List name must be 60 characters or fewer');
+
 function validateCard(input) {
   const result = cardSchema.safeParse(input);
   if (result.success) return { success: true, data: result.data };
@@ -20,4 +22,13 @@ function validateCard(input) {
   };
 }
 
-module.exports = { cardSchema, validateCard };
+function validateListName(input) {
+  const result = listNameSchema.safeParse(input);
+  if (result.success) return { success: true, data: result.data };
+  return {
+    success: false,
+    errors: result.error.issues.map((issue) => ({ field: 'name', message: issue.message }))
+  };
+}
+
+module.exports = { cardSchema, listNameSchema, validateCard, validateListName };
